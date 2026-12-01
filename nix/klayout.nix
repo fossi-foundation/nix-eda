@@ -39,11 +39,11 @@
   buildEnv,
   makeBinaryWrapper,
   darwin,
+  version ? "0.30.14",
+  sha256 ? "sha256-Rv61+0ehjHMlxa+G0L4ETgbEbTtxyIwWhyctM0enWk4=",
   # Python environments
   klayout,
-  buildPythonEnvForInterpreter,
-  version ? "0.30.13",
-  sha256 ? "sha256-/m6Tf3f0xQ1yUAMS9Dmma19FYKtofLxEacOBS727Dsk=",
+  buildPythonEnvForInterpreter
 }:
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "klayout";
