@@ -21,7 +21,7 @@
 # WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/staging-next";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
   };
   outputs =
     {
@@ -97,7 +97,6 @@
 
               # Main collection
               gdsfill = callPackage ./nix/gdsfill.nix { };
-              gtkwave = callPackage ./nix/gtkwave.nix { gtkwave = pkgs.gtkwave; };
               kepler-formal = callPackage ./nix/kepler-formal.nix { };
               klayout = callPackage ./nix/klayout.nix { };
               klayout-app = pkgs'.klayout; # alias, there's a python package called klayout (related) (thats also this)

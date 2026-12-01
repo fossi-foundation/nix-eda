@@ -67,8 +67,8 @@ clangStdenv.mkDerivation {
   ];
 
   cmakeFlags = [
-    (lib.cmakeBool SLANG_USE_SYSTEM_FMT true)
-    (lib.cmakeBool SLANG_USE_SYSTEM_BOOST true)
+    (lib.cmakeBool "SLANG_USE_SYSTEM_FMT" true)
+    (lib.cmakeBool "SLANG_USE_SYSTEM_BOOST" true)
   ];
 
   doCheck = true;
