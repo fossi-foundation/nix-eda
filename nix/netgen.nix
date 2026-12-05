@@ -26,9 +26,9 @@
   tk,
   m4,
   python3,
-  version ? "1.5.333",
+  version ? "1.5.335",
   rev ? null,
-  sha256 ? "sha256-yBXciLWDcl/BRvQIm1BCUYERvKRqSE0FK1qOOcqJQ1c=",
+  sha256 ? "sha256-PL71GqF4vycSVKPoNu/xB2IGE97pZntGO3xesQa4kWQ=",
 }:
 clangStdenv.mkDerivation {
   pname = "netgen";
