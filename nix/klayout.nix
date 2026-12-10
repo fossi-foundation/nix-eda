@@ -43,7 +43,7 @@
   sha256 ? "sha256-Rv61+0ehjHMlxa+G0L4ETgbEbTtxyIwWhyctM0enWk4=",
   # Python environments
   klayout,
-  buildPythonEnvForInterpreter
+  buildPythonEnvForInterpreter,
 }:
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "klayout";

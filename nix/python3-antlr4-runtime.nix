@@ -26,10 +26,8 @@
   setuptools,
 }:
 buildPythonPackage {
-  pname = "${antlr4.pname}-python3-runtime";
+  pname = "antlr4-python3-runtime";
   inherit (antlr4.runtime.cpp) version src meta;
-
-  doCheck = false; # "mocks" not packaged for NixOS
 
   pyproject = true;
   build-system = [ setuptools ];
