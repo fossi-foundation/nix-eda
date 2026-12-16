@@ -22,10 +22,13 @@
 # WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 {
   lib,
-  symlinkJoin,
   clangStdenv,
   pkg-config,
   makeWrapper,
+  fetchurl,
+  fetchGitHubSnapshot,
+  cmake,
+  ninja,
   python3,
   bison,
   flex,
@@ -34,16 +37,13 @@
   libbsd,
   libffi,
   zlib,
-  fetchurl,
-  fetchGitHubSnapshot,
-  cmake,
-  ninja,
-  bash,
-  version ? "0.71",
+  version ? "0.72",
   rev ? null,
-  sha256 ? "sha256-UAXx66uMegs/+ouirj71GwXEa7rONjgPs8Z/PX/eOEo=",
+  sha256 ? "sha256-TgqRdBdvnSkJGLcIdsWgMdmxYZ0ETTVK2uKL70oYHqU=",
   darwin, # To fix codesigning issue for pyosys
   # For environments
+  symlinkJoin,
+  bash,
   yosys,
   buildEnv,
   buildPythonEnvForInterpreter,
@@ -126,7 +126,8 @@ let
     ]
     ++ lib.optionals clangStdenv.hostPlatform.isDarwin [ darwin.autoSignDarwinBinariesHook ];
 
-    propagatedBuildInputs = [
+    buildInputs = [
+      yosys-python3-env
       tcl
       libedit
       libbsd
@@ -134,9 +135,24 @@ let
       zlib
     ];
 
-    buildInputs = [
-      yosys-python3-env
+    cmakeFlags = (cmakeFlagsCommon false) ++ [
+      # tends to malfunction when you don't have git installed
+      (lib.cmakeBool "YOSYS_SKIP_ABC_SUBMODULE_CHECK" true)
     ];
+
+    pythonImportsCheck = [ "pyosys.libyosys" ];
+
+    postInstall = ''
+      (cd .. && PYTHONPATH=$PWD/pyosys/build python3 -c "from local_backend import prepare_metadata_for_build_wheel; prepare_metadata_for_build_wheel('${(builtins.placeholder "python")}/${python3.sitePackages}')")
+      find '${(builtins.placeholder "python")}/${python3.sitePackages}'
+    '';
+
+    meta = {
+      description = "Yosys Open SYnthesis Suite";
+      license = [ lib.licenses.mit ];
+      homepage = "https://www.yosyshq.com/";
+      platforms = lib.platforms.all;
+    };
 
     passthru = {
       inherit python3;
@@ -183,21 +199,6 @@ let
         inherit makeBinaryWrapper;
       };
     };
-
-    cmakeFlags = (cmakeFlagsCommon false) ++ [
-      # tends to malfunction when you don't have git installed
-      (lib.cmakeBool "YOSYS_SKIP_ABC_SUBMODULE_CHECK" true)
-    ];
-
-    pythonImportsCheck = [ "pyosys.libyosys" ];
-
-    meta = {
-      description = "Yosys Open SYnthesis Suite";
-      license = [ lib.licenses.mit ];
-      homepage = "https://www.yosyshq.com/";
-      platforms = lib.platforms.all;
-    };
-
     # Developer conveniences: these aliases/functions may be useful when
     # using this derivations development environment using `nix develop .#yosys`
     shellHook = ''

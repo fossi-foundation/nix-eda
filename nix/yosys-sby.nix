@@ -27,8 +27,8 @@
   bitwuzla,
   z3,
   yices,
-  version ? "0.71",
-  sha256 ? "sha256-cWkqWYZfW+TEv796GsJvQ3P/TGswltFFEmHpA0IIcjE=",
+  version ? "0.72",
+  sha256 ? "sha256-2WXSL6INLeDLmzwtX729Jb206PptYjjfGDNlidjVLto=",
 }:
 yosys.stdenv.mkDerivation (finalAttrs: {
   pname = "yosys-sby";

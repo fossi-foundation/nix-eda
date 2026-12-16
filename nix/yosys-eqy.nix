@@ -29,8 +29,8 @@
   zlib,
   yosys-sby,
   makeBinaryWrapper,
-  version ? "0.71",
-  sha256 ? "sha256-CBanauGTaElCox+mtktP53c/BgR0UjFHXCiZUu3rZVw=",
+  version ? "0.72",
+  sha256 ? "sha256-jHAPKhgfKdnAgJ4+3YBpUhVBVGpcP9ngn3bcqQ2IfCQ=",
 }:
 yosys.stdenv.mkDerivation (finalAttrs: {
   pname = "yosys-eqy";
