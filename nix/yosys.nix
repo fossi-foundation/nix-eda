@@ -89,6 +89,10 @@ let
       hash = sha256;
     };
 
+    patches = [
+      ./patches/yosys/consteval.patch
+    ];
+
     postPatch = ''
       # default version code does way too much and I prefer +g<shortrev>
       # verisoning
