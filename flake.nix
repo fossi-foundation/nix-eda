@@ -156,6 +156,11 @@
           pkgs = self.legacyPackages."${system}";
         in
         {
+          klayout = pkgs.klayout.withPythonPackages (
+            ps: with ps; [
+              tkinter
+            ]
+          );
           yosysFull = pkgs.yosys.withPlugins (
             with pkgs;
             [
@@ -169,7 +174,6 @@
             gdsfill
             ghdl-bin
             kepler-formal
-            klayout
             klayout-gdsfactory
             magic
             magic-vlsi
