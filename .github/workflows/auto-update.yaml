@@ -1,0 +1,58 @@
+name: Auto-update netgen/magic
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 6"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  test-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fossi-foundation/nix-eda
+        uses: actions/checkout@v4
+        with:
+          repository: fossi-foundation/nix-eda
+
+      - uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: |
+            extra-substituters = https://nix-cache.fossi-foundation.org
+            extra-trusted-public-keys = nix-cache.fossi-foundation.org:3+K59iFwXqKsL7BNu6Guy0v+uTlwsxYQxjspXzqLYQs=
+            
+      - name: Run nix-update on magic/netgen
+        run: |
+          nix run nixpkgs#nix-update -- --flake magic --url https://github.com/RTimothyEdwards/magic
+          nix run nixpkgs#nix-update -- --flake netgen
+          
+      - name: Detect changes
+        id: changes
+        run: |
+          if git diff --quiet HEAD; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No tracked files changed."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --stat HEAD
+          fi
+          
+      - name: Build packages
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          nix build .#magic
+          nix build .#netgen
+          
+      - name: Create pull request
+        if: steps.changes.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: update-magic-netgen
+          commit-message: "auto-update: magic/netgen"
+          title: "auto-update: magic/netgen"
+          body: |
+            **Workflow run:** [View this run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+          delete-branch: true
