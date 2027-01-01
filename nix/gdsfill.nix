@@ -5,10 +5,10 @@
   fetchFromGitHub,
   rustPlatform,
   cmake,
-  version ? "0.1.11",
+  version ? "0.1.12",
   rev ? null,
-  sha256 ? "sha256-/oUzHXRQmxO8oonBqWNJOOWDckFEjoFqhHY/VNqb6U4=",
-  cargoHash ? "sha256-svdhsuCmlsuiVyXfgveoRyBoCgoGZfkxrrK9D7dl8yM=",
+  sha256 ? "sha256-Fx5gV/FWHRRT9JwjLFNT/TCsIxlA1hcuH7CXtIuxalg=",
+  cargoHash ? "sha256-okJeiIUvXduqep7ldYmLx/mDqZZtxZf4xasQ4vk5MnI=",
 }:
 rustPlatform.buildRustPackage {
   pname = "gdsfill";
@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage {
   meta = {
     description = "Tool for inserting dummy metal fill into semiconductor layouts";
     homepage = "https://github.com/aesc-silicon/gdsfill";
-    license = lib.licenses.lgpl21Plus;
+    license = lib.licenses.agpl3Plus;
     mainProgram = "gdsfill";
     platforms = lib.platforms.all;
   };
